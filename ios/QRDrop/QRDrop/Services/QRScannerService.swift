@@ -44,10 +44,12 @@ final class QRScannerViewController: UIViewController,
 
     private func setupCamera() {
         let session = AVCaptureSession()
-        session.sessionPreset = .medium
+        session.sessionPreset = .hd1280x720
 
         guard let device = AVCaptureDevice.default(for: .video),
               let input = try? AVCaptureDeviceInput(device: device) else { return }
+
+        configureFocus(device)
 
         if session.canAddInput(input) {
             session.addInput(input)
@@ -67,6 +69,17 @@ final class QRScannerViewController: UIViewController,
 
         captureSession = session
         previewLayer = layer
+    }
+
+    private func configureFocus(_ device: AVCaptureDevice) {
+        try? device.lockForConfiguration()
+        if device.isFocusModeSupported(.continuousAutoFocus) {
+            device.focusMode = .continuousAutoFocus
+        }
+        if device.isAutoFocusRangeRestrictionSupported {
+            device.autoFocusRangeRestriction = .near
+        }
+        device.unlockForConfiguration()
     }
 
     // MARK: - AVCaptureMetadataOutputObjectsDelegate
