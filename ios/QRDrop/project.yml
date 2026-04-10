@@ -1,0 +1,45 @@
+name: QRDrop
+options:
+  bundleIdPrefix: com.musericloud
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.3"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    GENERATE_INFOPLIST_FILE: YES
+
+targets:
+  QRDrop:
+    type: application
+    platform: iOS
+    sources:
+      - QRDrop
+    settings:
+      base:
+        INFOPLIST_KEY_CFBundleDisplayName: "QR Drop"
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_NSCameraUsageDescription: "QR Drop needs camera access to scan QR codes."
+        PRODUCT_BUNDLE_IDENTIFIER: com.musericloud.qrdrop
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: 1
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+
+  QRDropTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - QRDropTests
+    dependencies:
+      - target: QRDrop
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.musericloud.qrdrop.tests
+        GENERATE_INFOPLIST_FILE: YES

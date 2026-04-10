@@ -1,0 +1,75 @@
+# === macOS ===
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# === iOS / Xcode ===
+ios/QRDrop/QRDrop.xcodeproj/xcuserdata/
+ios/QRDrop/QRDrop.xcodeproj/project.xcworkspace/xcuserdata/
+ios/QRDrop/QRDrop.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
+DerivedData/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# CocoaPods
+ios/QRDrop/Pods/
+ios/QRDrop/Podfile.lock
+
+# SwiftPM
+.swiftpm/
+Package.resolved
+
+# Xcode build
+build/
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+
+# === Android ===
+android/QRDrop/.gradle/
+android/QRDrop/build/
+android/QRDrop/app/build/
+android/QRDrop/local.properties
+android/QRDrop/captures/
+android/QRDrop/.externalNativeBuild/
+android/QRDrop/.cxx/
+
+# IntelliJ / Android Studio
+android/QRDrop/.idea/
+*.iml
+*.iws
+*.ipr
+
+# Gradle
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Keystore (do not commit signing keys)
+*.jks
+*.keystore
+
+# === IDE ===
+.vscode/
+*.swp
+*.swo
+*~
+
+# === Cursor IDE ===
+.cursor/plans/
+
+# === Misc ===
+*.log
+*.tmp
+*.bak
